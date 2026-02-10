@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to ISL Converter | 3D Visualization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Import Map for Three.js (ES Modules) -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Text to <span class="highlight">ISL</span> Converter</h1>
+            <p>Real-time 3D Sign Language Visualization</p>
+        </header>
+
+        <main class="main-content">
+            <div id="canvas-container" class="canvas-wrapper">
+                <div class="loading-overlay" id="loading-overlay">
+                    <div class="spinner"></div>
+                    <p>Loading 3D Model...</p>
+                </div>
+                <!-- 3D Canvas will be injected here -->
+            </div>
+
+            <section class="controls-panel">
+                <div class="input-group">
+                    <input type="text" id="text-input" placeholder="Type text here (A-Z)..." maxlength="50" autocomplete="off">
+                    <button id="convert-btn" class="primary-btn">
+                        <span class="btn-text">Convert to Sign</span>
+                        <div class="btn-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="playback-controls">
+                    <button id="play-pause-btn" class="control-btn" title="Play/Pause">
+                        <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    </button>
+                    <div class="speed-control">
+                        <label for="speed-slider">Speed</label>
+                        <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                        <span id="speed-value">1.0x</span>
+                    </div>
+                </div>
+
+                <div class="status-display" id="status-display">
+                    Ready
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Final Year Engineering Project &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
