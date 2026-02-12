@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to ISL Finger Spelling | 3D Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="loading-overlay">
+        <div class="loader"></div>
+        <p>Loading 3D Model...</p>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <h1>Text to ISL Converter</h1>
+            <p>Type text to see real-time 3D Sign Language Finger Spelling</p>
+        </header>
+
+        <main>
+            <div class="canvas-container" id="canvas-container">
+                <!-- 3D Canvas will be injected here -->
+                <div class="canvas-overlay">
+                    <span id="current-letter-display"></span>
+                </div>
+            </div>
+
+            <div class="controls-container">
+                <div class="input-group">
+                    <input type="text" id="text-input" placeholder="Enter text (A-Z)..." maxlength="50">
+                    <button id="convert-btn">Convert to ISL</button>
+                </div>
+
+                <div class="playback-controls">
+                    <button id="play-pause-btn" disabled>Play</button>
+                    <div class="speed-control">
+                        <label for="speed-slider">Speed: <span id="speed-value">1.0x</span></label>
+                        <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                    </div>
+                </div>
+                
+                <div id="status-message" class="status-message">Ready</div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Final Year Project | 3D ISL Finger Spelling</p>
+        </footer>
+    </div>
+
+    <!-- Application Logic -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
